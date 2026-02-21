@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branches | College Event Registration</title>
+    <style>
+        /* ---------- GLOBAL STYLES (shared with other pages) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        :root {
+            --navy: #0b2a4a;
+            --white: #ffffff;
+            --slate: #334155;
+            --gold: #ca8a04;
+            --shadow: 0 15px 30px -10px rgba(0, 30, 50, 0.15);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--navy);
+            box-shadow: 0 6px 14px rgba(0, 20, 30, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+        }
+
+        .logo-img svg {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: 600;
+            font-size: 1.25rem;
+            border-left: 2px solid var(--gold);
+            padding-left: 0.9rem;
+        }
+
+        .logo-text small {
+            font-size: 0.8rem;
+            color: #e0e0e0;
+            display: block;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            border-bottom-color: var(--gold);
+            color: #ffe9b0;
+        }
+
+        .register-box {
+            background-color: var(--gold);
+            padding: 0.55rem 1.8rem;
+            border-radius: 40px;
+            color: #0b2a4a;
+            font-weight: 700;
+            font-size: 1.15rem;
+            border: 2px solid #ffd966;
+            box-shadow: 0 4px 0 #7a5300;
+            transition: 0.1s ease;
+        }
+
+        .register-box:hover {
+            background-color: #d99f0c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #7a5300;
+            color: #03101d;
+        }
+
+        footer {
+            background: #0b2a4a;
+            color: #eee;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-top: 6px solid var(--gold);
+            margin-top: 3rem;
+        }
+
+        /* Page specific */
+        .page-header {
+            background: var(--navy);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-bottom: 6px solid var(--gold);
+            text-align: center;
+        }
+
+        .page-header p {
+            color: #e0e0e0;
+            margin-top: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .generic-content {
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .branch-card {
+            background: white;
+            border-radius: 2rem;
+            border: 2px solid var(--navy);
+            overflow: hidden;
+            box-shadow: 10px 10px 0 #b3c7e5;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .branch-card:hover {
+            transform: translate(-6px, -6px);
+            box-shadow: 16px 16px 0 #7f9bc0;
+        }
+
+        .branch-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .branch-content {
+            padding: 1.8rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .branch-content h3 {
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+            border-left: 6px solid var(--gold);
+            padding-left: 1rem;
+        }
+
+        .branch-detail {
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+        }
+
+        .branch-detail span {
+            color: var(--slate);
+        }
+
+        .capacity-bar {
+            background: #e2e8f0;
+            height: 12px;
+            border-radius: 20px;
+            margin: 1rem 0;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .capacity-fill {
+            background: var(--gold);
+            height: 12px;
+            border-radius: 20px;
+            width: 0%;
+        }
+
+        .countdown-badge {
+            background: #f1f5f9;
+            border: 2px solid var(--navy);
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--navy);
+            color: var(--navy);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            margin-top: 1.2rem;
+            text-align: center;
+        }
+
+        .btn-outline:hover {
+            background: var(--navy);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-block">
+                <div class="logo-img">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#2b7a4b" stroke="#f0b429" stroke-width="4" />
+                        <path d="M25 35 Q50 20, 75 35" stroke="#e6d5a8" stroke-width="5" fill="none" />
+                        <path d="M30 60 Q50 75, 70 60" stroke="#d9b382" stroke-width="5" fill="none" />
+                        <circle cx="38" cy="48" r="6" fill="#a5d6a5" />
+                        <circle cx="62" cy="55" r="8" fill="#a5d6a5" />
+                    </svg>
+                </div>
+                <div class="logo-text">College event registration <small>by students · for students</small></div>
+            </div>
+            <div class="nav-right">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="benefits.html" class="nav-link">Benefits</a>
+                <a href="events.html" class="nav-link">Events</a>
+                <a href="branches.html" class="nav-link">Branches</a>
+                <a href="contact.html" class="nav-link">Contact us</a>
+                <a href="collaborations.html" class="nav-link">Collaborations</a>
+                <a href="signin.html" class="register-box">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>🏛️ Student Branches & Chapters</h1>
+        <p>Explore each branch · active members · upcoming events</p>
+    </div>
+
+    <div class="generic-content">
+        <div class="branch-grid" id="branchGrid">
+            <!-- Branches will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 College Event Registration · navy, white & gold</p>
+    </footer>
+
+    <script>
+        // Branch data with real Unsplash images, member counts, event dates
+        const branches = [
+            {
+                name: "Computer Science & Engineering",
+                image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                members: 245,
+                capacity: 300,
+                head: "Dr. Alan Turing",
+                nextEvent: "Hackathon 2026",
+                eventDate: "April 15, 2026 09:00:00",
+                labs: "AI, ML, Cybersecurity labs",
+                established: "1995"
+            },
+            {
+                name: "Electronics & Communication",
+                image: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                members: 178,
+                capacity: 220,
+                head: "Dr. Grace Hopper",
+                nextEvent: "Embedded Workshop",
+                eventDate: "April 20, 2026 14:00:00",
+                labs: "VLSI, Robotics, IoT Lab",
+                established: "1998"
+            },
+            {
+                name: "Mechanical Engineering",
+                image: "https://images.unsplash.com/photo-1581092335871-4c4ffb1b4f1c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                members: 210,
+                capacity: 250,
+                head: "Dr. Nikola Tesla",
+                nextEvent: "CAD Competition",
+                eventDate: "April 28, 2026 10:30:00",
+                labs: "CAD/CAM, Thermodynamics, Robotics",
+                established: "1992"
+            },
+            {
+                name: "Civil Engineering",
+                image: "https://images.unsplash.com/photo-1545558014-238207378857?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                members: 132,
+                capacity: 180,
+                head: "Dr. Emily Roebling",
+                nextEvent: "Bridge Design Challenge",
+                eventDate: "May 5, 2026 09:00:00",
+                labs: "Structural, Geotechnical, Materials",
+                established: "1990"
+            },
+            {
+                name: "Electrical Engineering",
+                image: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                members: 156,
+                capacity: 200,
+                head: "Dr. Michael Faraday",
+                nextEvent: "Power Systems Workshop",
+                eventDate: "May 12, 2026 11:00:00",
+                labs: "Power Electronics, Control Systems",
+                established: "1993"
+            },
+            {
+                name: "Chemical Engineering",
+                image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                members: 98,
+                capacity: 150,
+                head: "Dr. Marie Curie",
+                nextEvent: "Process Design Seminar",
+                eventDate: "May 18, 2026 13:00:00",
+                labs: "Biochemical, Polymer Labs",
+                established: "2001"
+            },
+            {
+                name: "Information Technology",
+                image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                members: 210,
+                capacity: 240,
+                head: "Dr. Ada Lovelace",
+                nextEvent: "Cloud Computing Bootcamp",
+                eventDate: "May 22, 2026 09:30:00",
+                labs: "Cloud, Networking, Security",
+                established: "2005"
+            },
+            {
+                name: "Biotechnology",
+                image: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                members: 87,
+                capacity: 120,
+                head: "Dr. Rosalind Franklin",
+                nextEvent: "Bioinformatics Workshop",
+                eventDate: "May 25, 2026 10:00:00",
+                labs: "Genetic Eng., Microbiology",
+                established: "2010"
+            }
+        ];
+
+        function renderBranches() {
+            const grid = document.getElementById('branchGrid');
+            grid.innerHTML = '';
+
+            branches.forEach((branch, index) => {
+                const fillPercent = (branch.members / branch.capacity) * 100;
+                const card = document.createElement('div');
+                card.className = 'branch-card';
+
+                // Image div
+                const imgDiv = document.createElement('div');
+                imgDiv.className = 'branch-img';
+                imgDiv.style.backgroundImage = `url('${branch.image}')`;
+
+                // Content div
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'branch-content';
+
+                contentDiv.innerHTML = `
+                    <h3>${branch.name}</h3>
+                    <div class="branch-detail">
+                        <span style="font-weight:600;">👥 Members:</span> <span>${branch.members}/${branch.capacity}</span>
+                    </div>
+                    <div class="capacity-bar">
+                        <div class="capacity-fill" style="width: ${fillPercent}%;"></div>
+                    </div>
+                    <div class="branch-detail">
+                        <span style="font-weight:600;">🧑‍🏫 Head:</span> <span>${branch.head}</span>
+                    </div>
+                    <div class="branch-detail">
+                        <span style="font-weight:600;">📅 Next event:</span> <span>${branch.nextEvent}</span>
+                    </div>
+                    <div class="countdown-badge" id="countdown-${index}">Loading countdown...</div>
+                    <div class="branch-detail">
+                        <span style="font-weight:600;">🔬 Labs:</span> <span>${branch.labs}</span>
+                    </div>
+                    <div class="branch-detail">
+                        <span style="font-weight:600;">🏛️ Est.:</span> <span>${branch.established}</span>
+                    </div>
+                    <div class="btn-outline" onclick="alert('Demo: View details for ${branch.name}')">View Branch Details</div>
+                `;
+
+                card.appendChild(imgDiv);
+                card.appendChild(contentDiv);
+                grid.appendChild(card);
+
+                // Start countdown for this branch's next event
+                updateCountdown(index, branch.eventDate);
+            });
+        }
+
+        function updateCountdown(index, targetDateStr) {
+            const target = new Date(targetDateStr).getTime();
+            const countdownEl = document.getElementById(`countdown-${index}`);
+
+            if (!countdownEl) return;
+
+            function tick() {
+                const now = new Date().getTime();
+                const distance = target - now;
+
+                if (distance < 0) {
+                    countdownEl.innerHTML = "⏳ Event in progress";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownEl.innerHTML = `⏱️ Next: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+            }
+
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        renderBranches();
+    </script>
+</body>
+
+</html>

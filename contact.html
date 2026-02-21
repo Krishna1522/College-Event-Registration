@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | College Event Registration</title>
+    <style>
+        /* ---------- GLOBAL STYLES (shared with other pages) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        :root {
+            --navy: #0b2a4a;
+            --white: #ffffff;
+            --slate: #334155;
+            --gold: #ca8a04;
+            --shadow: 0 15px 30px -10px rgba(0, 30, 50, 0.15);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--navy);
+            box-shadow: 0 6px 14px rgba(0, 20, 30, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+        }
+
+        .logo-img svg {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: 600;
+            font-size: 1.25rem;
+            border-left: 2px solid var(--gold);
+            padding-left: 0.9rem;
+        }
+
+        .logo-text small {
+            font-size: 0.8rem;
+            color: #e0e0e0;
+            display: block;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            border-bottom-color: var(--gold);
+            color: #ffe9b0;
+        }
+
+        .register-box {
+            background-color: var(--gold);
+            padding: 0.55rem 1.8rem;
+            border-radius: 40px;
+            color: #0b2a4a;
+            font-weight: 700;
+            font-size: 1.15rem;
+            border: 2px solid #ffd966;
+            box-shadow: 0 4px 0 #7a5300;
+            transition: 0.1s ease;
+        }
+
+        .register-box:hover {
+            background-color: #d99f0c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #7a5300;
+            color: #03101d;
+        }
+
+        footer {
+            background: #0b2a4a;
+            color: #eee;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-top: 6px solid var(--gold);
+            margin-top: 3rem;
+        }
+
+        /* Page specific */
+        .page-header {
+            background: var(--navy);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-bottom: 6px solid var(--gold);
+            text-align: center;
+        }
+
+        .page-header p {
+            color: #e0e0e0;
+            margin-top: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .generic-content {
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Contact grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Info cards */
+        .info-card {
+            background: white;
+            border-radius: 2rem;
+            border: 2px solid var(--navy);
+            padding: 2rem;
+            box-shadow: 10px 10px 0 #b3c7e5;
+            margin-bottom: 2rem;
+        }
+
+        .info-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-card h3 {
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            border-left: 6px solid var(--gold);
+            padding-left: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--navy);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: #f1f5f9;
+            border-radius: 50px;
+            border: 1px solid var(--navy);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .status-dot.orange {
+            background: #f97316;
+        }
+
+        .status-dot.red {
+            background: #ef4444;
+        }
+
+        /* Contact form */
+        .contact-form {
+            background: white;
+            border-radius: 2rem;
+            border: 2px solid var(--navy);
+            padding: 2rem;
+            box-shadow: 10px 10px 0 #b3c7e5;
+        }
+
+        .contact-form h3 {
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            border-left: 6px solid var(--gold);
+            padding-left: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            border-radius: 30px;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: var(--gold);
+            color: #0b2a4a;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 100%;
+            border: 2px solid #ffd966;
+            box-shadow: 0 4px 0 #7a5300;
+            transition: 0.1s;
+        }
+
+        .submit-btn:hover {
+            background: #d99f0c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #7a5300;
+        }
+
+        /* Map & additional */
+        .map-section {
+            margin-top: 3rem;
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 3px solid var(--navy);
+            box-shadow: 10px 10px 0 #b3c7e5;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: #cbd5e1;
+            background-image: url('https://images.unsplash.com/photo-1569336415962-a4bd9f69c07b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Live chat preview */
+        .chat-preview {
+            background: #f1f5f9;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            border: 2px dashed var(--navy);
+        }
+
+        .chat-message {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 0.8rem;
+            border: 1px solid var(--navy);
+        }
+
+        .chat-message:last-child {
+            margin-bottom: 0;
+        }
+
+        .chat-message small {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-block">
+                <div class="logo-img">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#2b7a4b" stroke="#f0b429" stroke-width="4" />
+                        <path d="M25 35 Q50 20, 75 35" stroke="#e6d5a8" stroke-width="5" fill="none" />
+                        <path d="M30 60 Q50 75, 70 60" stroke="#d9b382" stroke-width="5" fill="none" />
+                        <circle cx="38" cy="48" r="6" fill="#a5d6a5" />
+                        <circle cx="62" cy="55" r="8" fill="#a5d6a5" />
+                    </svg>
+                </div>
+                <div class="logo-text">College event registration <small>by students · for students</small></div>
+            </div>
+            <div class="nav-right">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="benefits.html" class="nav-link">Benefits</a>
+                <a href="events.html" class="nav-link">Events</a>
+                <a href="branches.html" class="nav-link">Branches</a>
+                <a href="contact.html" class="nav-link">Contact us</a>
+                <a href="collaborations.html" class="nav-link">Collaborations</a>
+                <a href="signin.html" class="register-box">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>📞 Contact Us</h1>
+        <p>We're here to help · reach out anytime</p>
+    </div>
+
+    <div class="generic-content">
+        <div class="contact-grid">
+            <!-- Left column: contact info & live status -->
+            <div>
+                <div class="info-card">
+                    <h3>Get in touch</h3>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <strong>Main Campus</strong><br>
+                            123 College Avenue, University Park<br>
+                            City, State 56789
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <strong>Phone</strong><br>
+                            +1 (555) 123-4567<br>
+                            +1 (555) 987-6543 (Events)
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            events@college.edu<br>
+                            support@college.edu
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">⏰</div>
+                        <div>
+                            <strong>Office hours</strong><br>
+                            Mon-Fri: 9:00 AM - 8:00 PM<br>
+                            Sat: 10:00 AM - 4:00 PM
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Live support status</h3>
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span><strong>Chat agents:</strong> 3/5 online</span>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot orange"></div>
+                        <span><strong>Phone wait time:</strong> ~4 minutes</span>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span><strong>Email response:</strong> within 2 hours</span>
+                    </div>
+
+                    <div class="chat-preview">
+                        <h4 style="margin-bottom:0.8rem;">💬 Recent live chat</h4>
+                        <div class="chat-message">
+                            <small>Alex (Student) · just now</small>
+                            <p>Is there still space in the Hackathon?</p>
+                        </div>
+                        <div class="chat-message">
+                            <small>Support · 2 min ago</small>
+                            <p>Yes! 12 spots left. You can register online.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right column: contact form -->
+            <div>
+                <div class="contact-form">
+                    <h3>Send us a message</h3>
+                    <form id="contactForm"
+                        onsubmit="event.preventDefault(); alert('Demo: message sent! We will respond soon.');">
+                        <div class="form-group">
+                            <label for="name">Full name *</label>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email address *</label>
+                            <input type="email" id="email" placeholder="john@college.edu" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone number</label>
+                            <input type="tel" id="phone" placeholder="(555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department">
+                                <option value="">Select a department</option>
+                                <option value="events">Events Office</option>
+                                <option value="tech">Technical Support</option>
+                                <option value="registration">Registration Help</option>
+                                <option value="collaborations">Collaborations</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map section -->
+        <div class="map-section">
+            <div class="map-placeholder">
+                <span>📍 Main Campus · Student Union Building</span>
+            </div>
+        </div>
+
+        <!-- Additional contacts -->
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
+            <div class="info-card" style="text-align: center;">
+                <h3 style="border-left: none; text-align: center;">Events Office</h3>
+                <p>events@college.edu<br>📞 ext. 1234</p>
+                <div class="status-indicator" style="justify-content: center;">
+                    <div class="status-dot"></div> Open now
+                </div>
+            </div>
+            <div class="info-card" style="text-align: center;">
+                <h3 style="border-left: none; text-align: center;">Technical Support</h3>
+                <p>tech@college.edu<br>📞 ext. 5678</p>
+                <div class="status-indicator" style="justify-content: center;">
+                    <div class="status-dot"></div> 2 waiting
+                </div>
+            </div>
+            <div class="info-card" style="text-align: center;">
+                <h3 style="border-left: none; text-align: center;">Collaborations</h3>
+                <p>collab@college.edu<br>📞 ext. 9012</p>
+                <div class="status-indicator" style="justify-content: center;">
+                    <div class="status-dot orange"></div> Away until 2pm
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 College Event Registration · navy, white & gold</p>
+    </footer>
+
+    <script>
+        // Live status updates (simulated)
+        function updateStatus() {
+            // Randomize agent count between 2-5
+            const agents = Math.floor(Math.random() * 4) + 2;
+            document.querySelectorAll('.status-indicator')[0].innerHTML = `<div class="status-dot"></div><span><strong>Chat agents:</strong> ${agents}/5 online</span>`;
+
+            // Random wait time 2-8 min
+            const waitTime = Math.floor(Math.random() * 7) + 2;
+            document.querySelectorAll('.status-indicator')[1].innerHTML = `<div class="status-dot orange"></div><span><strong>Phone wait time:</strong> ~${waitTime} minutes</span>`;
+        }
+        // Update every 30 seconds (simulated)
+        setInterval(updateStatus, 30000);
+    </script>
+</body>
+
+</html>

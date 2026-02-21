@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | College Event Registration</title>
+    <style>
+        /* ---------- GLOBAL STYLES (shared with other pages) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        :root {
+            --navy: #0b2a4a;
+            --white: #ffffff;
+            --slate: #334155;
+            --gold: #ca8a04;
+            --light-gold: #fbbf24;
+            --shadow: 0 15px 30px -10px rgba(0, 30, 50, 0.15);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--navy);
+            box-shadow: 0 6px 14px rgba(0, 20, 30, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+        }
+
+        .logo-img svg {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: 600;
+            font-size: 1.25rem;
+            border-left: 2px solid var(--gold);
+            padding-left: 0.9rem;
+        }
+
+        .logo-text small {
+            font-size: 0.8rem;
+            color: #e0e0e0;
+            display: block;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            border-bottom-color: var(--gold);
+            color: #ffe9b0;
+        }
+
+        .register-box {
+            background-color: var(--gold);
+            padding: 0.55rem 1.8rem;
+            border-radius: 40px;
+            color: #0b2a4a;
+            font-weight: 700;
+            font-size: 1.15rem;
+            border: 2px solid #ffd966;
+            box-shadow: 0 4px 0 #7a5300;
+            transition: 0.1s ease;
+        }
+
+        .register-box:hover {
+            background-color: #d99f0c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #7a5300;
+            color: #03101d;
+        }
+
+        footer {
+            background: #0b2a4a;
+            color: #eee;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-top: 6px solid var(--gold);
+            margin-top: 3rem;
+        }
+
+        /* Page specific */
+        .page-header {
+            background: var(--navy);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-bottom: 6px solid var(--gold);
+            text-align: center;
+        }
+
+        .page-header p {
+            color: #e0e0e0;
+            margin-top: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .generic-content {
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Registration container */
+        .register-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Main registration form */
+        .register-form-card {
+            background: white;
+            border-radius: 2.5rem;
+            border: 2px solid var(--navy);
+            padding: 2.5rem;
+            box-shadow: 15px 15px 0 #b3c7e5;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1rem;
+        }
+
+        .form-header h2 {
+            font-size: 2rem;
+            color: var(--navy);
+        }
+
+        .step-indicator {
+            background: var(--navy);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active-step {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            border-radius: 30px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            transform: scale(1.2);
+        }
+
+        .error-message {
+            color: #dc2626;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .form-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .form-btn:hover {
+            background: #1e4a7a;
+        }
+
+        .form-btn.next {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .form-btn.next:hover {
+            background: #d99f0c;
+        }
+
+        /* Sidebar info */
+        .register-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 2rem;
+            border: 2px solid var(--navy);
+            padding: 2rem;
+            box-shadow: 10px 10px 0 #b3c7e5;
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            border-left: 6px solid var(--gold);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .capacity-meter {
+            margin: 1rem 0;
+        }
+
+        .capacity-bar {
+            background: #e2e8f0;
+            height: 20px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .capacity-fill {
+            background: var(--gold);
+            height: 20px;
+            border-radius: 20px;
+            width: 0%;
+        }
+
+        .event-preview {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .event-preview:last-child {
+            border-bottom: none;
+        }
+
+        .event-dot {
+            width: 40px;
+            height: 40px;
+            background: var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        /* Success message */
+        .success-message {
+            background: #dcfce7;
+            border: 2px solid #22c55e;
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h3 {
+            color: #166534;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .register-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-block">
+                <div class="logo-img">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#2b7a4b" stroke="#f0b429" stroke-width="4" />
+                        <path d="M25 35 Q50 20, 75 35" stroke="#e6d5a8" stroke-width="5" fill="none" />
+                        <path d="M30 60 Q50 75, 70 60" stroke="#d9b382" stroke-width="5" fill="none" />
+                        <circle cx="38" cy="48" r="6" fill="#a5d6a5" />
+                        <circle cx="62" cy="55" r="8" fill="#a5d6a5" />
+                    </svg>
+                </div>
+                <div class="logo-text">College event registration <small>by students · for students</small></div>
+            </div>
+            <div class="nav-right">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="benefits.html" class="nav-link">Benefits</a>
+                <a href="events.html" class="nav-link">Events</a>
+                <a href="branches.html" class="nav-link">Branches</a>
+                <a href="contact.html" class="nav-link">Contact us</a>
+                <a href="collaborations.html" class="nav-link">Collaborations</a>
+                <a href="signin.html" class="register-box">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>📝 Student Registration</h1>
+        <p>Join our community · access events · track your journey</p>
+    </div>
+
+    <div class="generic-content">
+        <!-- Success message (hidden by default) -->
+        <div class="success-message" id="successMessage">
+            <h3>✅ Registration Successful!</h3>
+            <p>Welcome to the College Event Community. Check your email for verification.</p>
+            <button class="form-btn" style="margin-top: 1rem;"
+                onclick="document.getElementById('successMessage').classList.remove('show')">Close</button>
+        </div>
+
+        <div class="register-container">
+            <!-- Left: Registration Form (Multi-step) -->
+            <div class="register-form-card">
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <span class="step-indicator" id="stepIndicator">Step 1/3</span>
+                </div>
+
+                <!-- Step 1: Personal Information -->
+                <div class="form-step active-step" id="step1">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="John Doe" required>
+                        <div class="error-message" id="errorName">Please enter your full name</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="john@college.edu" required>
+                            <div class="error-message" id="errorEmail">Valid email required</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="(555) 123-4567" required>
+                            <div class="error-message" id="errorPhone">10-digit phone required</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+                </div>
+
+                <!-- Step 2: Academic Information -->
+                <div class="form-step" id="step2">
+                    <div class="form-group">
+                        <label for="college">College/University *</label>
+                        <input type="text" id="college" placeholder="University of Technology" required>
+                        <div class="error-message" id="errorCollege">College name required</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentId">Student ID *</label>
+                            <input type="text" id="studentId" placeholder="STU2024001" required>
+                            <div class="error-message" id="errorStudentId">Student ID required</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department *</label>
+                            <select id="department" required>
+                                <option value="">Select department</option>
+                                <option value="cse">Computer Science</option>
+                                <option value="ece">Electronics</option>
+                                <option value="mech">Mechanical</option>
+                                <option value="civil">Civil</option>
+                                <option value="it">Information Technology</option>
+                            </select>
+                            <div class="error-message" id="errorDept">Select a department</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Year of Study *</label>
+                        <select id="year" required>
+                            <option value="">Select year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                            <option value="grad">Graduate</option>
+                        </select>
+                        <div class="error-message" id="errorYear">Select year of study</div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Interests & Preferences -->
+                <div class="form-step" id="step3">
+                    <div class="form-group">
+                        <label>Events of Interest *</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="event1" value="hackathon">
+                            <label for="event1">Hackathons</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="event2" value="workshop">
+                            <label for="event2">Technical Workshops</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="event3" value="cultural">
+                            <label for="event3">Cultural Events</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="event4" value="seminar">
+                            <label for="event4">Industry Seminars</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="event5" value="sports">
+                            <label for="event5">Sports Competitions</label>
+                        </div>
+                        <div class="error-message" id="errorEvents">Select at least one interest</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bio">Short Bio / Skills (optional)</label>
+                        <textarea id="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the Terms & Conditions and Privacy Policy *</label>
+                    </div>
+                    <div class="error-message" id="errorTerms">You must accept terms</div>
+                </div>
+
+                <!-- Navigation buttons -->
+                <div class="form-navigation">
+                    <button class="form-btn" id="prevBtn" onclick="prevStep()"
+                        style="visibility: hidden;">Previous</button>
+                    <button class="form-btn next" id="nextBtn" onclick="nextStep()">Next</button>
+                    <button class="form-btn" id="submitBtn" onclick="submitForm()" style="display: none;">Complete
+                        Registration</button>
+                </div>
+            </div>
+
+            <!-- Right: Sidebar Info -->
+            <div class="register-sidebar">
+                <!-- Live capacity card -->
+                <div class="info-card">
+                    <h3>📊 Live Registration</h3>
+                    <div class="capacity-meter">
+                        <p style="display: flex; justify-content: space-between;">
+                            <span>Today's registrations:</span>
+                            <span id="todayCount">147/200</span>
+                        </p>
+                        <div class="capacity-bar">
+                            <div class="capacity-fill" id="todayFill" style="width: 73.5%;"></div>
+                        </div>
+                    </div>
+                    <div class="capacity-meter">
+                        <p style="display: flex; justify-content: space-between;">
+                            <span>Weekly limit:</span>
+                            <span id="weeklyCount">847/1200</span>
+                        </p>
+                        <div class="capacity-bar">
+                            <div class="capacity-fill" id="weeklyFill" style="width: 70.6%;"></div>
+                        </div>
+                    </div>
+                    <div class="countdown-timer" id="resetTimer"
+                        style="background: #f1f5f9; padding: 0.8rem; border-radius: 50px; text-align: center; margin-top: 1rem;">
+                        Daily reset in: 5h 23m
+                    </div>
+                </div>
+
+                <!-- Popular events -->
+                <div class="info-card">
+                    <h3>🔥 Trending Events</h3>
+                    <div class="event-preview">
+                        <div class="event-dot">1</div>
+                        <div style="flex:1;">
+                            <strong>Hackathon 2026</strong>
+                            <p style="font-size:0.9rem; color: var(--slate);">78/100 spots</p>
+                        </div>
+                        <span style="color: var(--gold);">🔥</span>
+                    </div>
+                    <div class="event-preview">
+                        <div class="event-dot">2</div>
+                        <div style="flex:1;">
+                            <strong>AI Workshop</strong>
+                            <p style="font-size:0.9rem; color: var(--slate);">32/50 spots</p>
+                        </div>
+                        <span style="color: var(--gold);">⚡</span>
+                    </div>
+                    <div class="event-preview">
+                        <div class="event-dot">3</div>
+                        <div style="flex:1;">
+                            <strong>Cultural Night</strong>
+                            <p style="font-size:0.9rem; color: var(--slate);">145/200 spots</p>
+                        </div>
+                        <span style="color: var(--gold);">🎭</span>
+                    </div>
+                </div>
+
+                <!-- Benefits card -->
+                <div class="info-card">
+                    <h3>🎁 Member Benefits</h3>
+                    <div class="benefit-item">
+                        <span style="font-size: 1.5rem;">✅</span>
+                        <span>Early access to all events</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span style="font-size: 1.5rem;">✅</span>
+                        <span>10% off workshop fees</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span style="font-size: 1.5rem;">✅</span>
+                        <span>Free career counseling</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span style="font-size: 1.5rem;">✅</span>
+                        <span>Digital certificate library</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 College Event Registration · navy, white & gold</p>
+    </footer>
+
+    <script>
+        // Multi-step form navigation
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function showStep(step) {
+            // Hide all steps
+            document.getElementById('step1').classList.remove('active-step');
+            document.getElementById('step2').classList.remove('active-step');
+            document.getElementById('step3').classList.remove('active-step');
+
+            // Show current step
+            document.getElementById(`step${step}`).classList.add('active-step');
+
+            // Update step indicator
+            document.getElementById('stepIndicator').textContent = `Step ${step}/${totalSteps}`;
+
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (step === 1) {
+                prevBtn.style.visibility = 'hidden';
+            } else {
+                prevBtn.style.visibility = 'visible';
+            }
+
+            if (step === totalSteps) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        // Validate current step
+        function validateStep(step) {
+            let isValid = true;
+
+            // Hide all error messages
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('visible'));
+
+            if (step === 1) {
+                const name = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+
+                if (!name) {
+                    document.getElementById('errorName').classList.add('visible');
+                    isValid = false;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email || !emailRegex.test(email)) {
+                    document.getElementById('errorEmail').classList.add('visible');
+                    isValid = false;
+                }
+
+                const phoneDigits = phone.replace(/\D/g, '');
+                if (!phone || phoneDigits.length !== 10) {
+                    document.getElementById('errorPhone').classList.add('visible');
+                    isValid = false;
+                }
+            }
+
+            if (step === 2) {
+                const college = document.getElementById('college').value.trim();
+                const studentId = document.getElementById('studentId').value.trim();
+                const dept = document.getElementById('department').value;
+                const year = document.getElementById('year').value;
+
+                if (!college) {
+                    document.getElementById('errorCollege').classList.add('visible');
+                    isValid = false;
+                }
+                if (!studentId) {
+                    document.getElementById('errorStudentId').classList.add('visible');
+                    isValid = false;
+                }
+                if (!dept) {
+                    document.getElementById('errorDept').classList.add('visible');
+                    isValid = false;
+                }
+                if (!year) {
+                    document.getElementById('errorYear').classList.add('visible');
+                    isValid = false;
+                }
+            }
+
+            if (step === 3) {
+                const eventsChecked = document.querySelectorAll('#step3 input[type="checkbox"]:checked').length;
+                const termsChecked = document.getElementById('terms').checked;
+
+                if (eventsChecked === 0) {
+                    document.getElementById('errorEvents').classList.add('visible');
+                    isValid = false;
+                }
+                if (!termsChecked) {
+                    document.getElementById('errorTerms').classList.add('visible');
+                    isValid = false;
+                }
+            }
+
+            return isValid;
+        }
+
+        function nextStep() {
+            if (validateStep(currentStep)) {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    showStep(currentStep);
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        function submitForm() {
+            if (validateStep(3)) {
+                // Show success message
+                document.getElementById('successMessage').classList.add('show');
+
+                // Update capacity counters (simulated)
+                document.getElementById('todayCount').textContent = '148/200';
+                document.getElementById('todayFill').style.width = '74%';
+                document.getElementById('weeklyCount').textContent = '848/1200';
+                document.getElementById('weeklyFill').style.width = '70.7%';
+
+                // Reset form (optional)
+                setTimeout(() => {
+                    document.querySelectorAll('input, select, textarea').forEach(el => {
+                        if (el.type !== 'checkbox') el.value = '';
+                        if (el.type === 'checkbox') el.checked = false;
+                    });
+                    currentStep = 1;
+                    showStep(1);
+                }, 3000);
+            }
+        }
+
+        // Live countdown timer for daily reset
+        function updateResetTimer() {
+            const now = new Date();
+            const midnight = new Date();
+            midnight.setHours(24, 0, 0, 0);
+            const diff = midnight - now;
+
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('resetTimer').innerHTML = `Daily reset in: ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        // Update every second
+        updateResetTimer();
+        setInterval(updateResetTimer, 1000);
+
+        // Initialize first step
+        showStep(1);
+    </script>
+</body>
+
+</html>
