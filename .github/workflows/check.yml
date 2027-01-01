@@ -1,0 +1,58 @@
+name: PHP smoke checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-account-flow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-test-root-only
+          MYSQL_DATABASE: user_system
+          MYSQL_USER: college_test
+          MYSQL_PASSWORD: ci-test-app-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: user_system
+      DB_USER: college_test
+      DB_PASS: ci-test-app-only
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure PHP and MySQL client are available
+        run: |
+          if ! php -m | grep -qx mysqli || ! command -v mysql; then
+            sudo apt-get update
+            sudo apt-get install -y php-cli php-mysql mysql-client
+          fi
+          php -v
+      - name: Lint PHP
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Initialize test database
+        run: |
+          MYSQL_PWD="$DB_PASS" mysql --protocol=TCP -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/schema.sql
+      - name: Run the account flow
+        run: |
+          php -S 127.0.0.1:8000 > /tmp/college-event-php.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/home.html >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 tests/smoke.py http://127.0.0.1:8000

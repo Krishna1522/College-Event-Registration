@@ -428,7 +428,8 @@
                 <a href="branches.html" class="nav-link">Branches</a>
                 <a href="contact.html" class="nav-link">Contact us</a>
                 <a href="collaborations.html" class="nav-link">Collaborations</a>
-                <a href="signin.html" class="register-box">Register</a>
+                <a href="login.php" class="nav-link">Login</a>
+                <a href="register.php" class="register-box">Register</a>
             </div>
         </div>
     </nav>
@@ -439,10 +440,11 @@
     </div>
 
     <div class="generic-content">
+        <p style="padding: 1rem; background: #fff4ce; border-radius: 8px; margin-bottom: 1rem;">UI prototype only. Use sample values, not personal information. <a href="register.php">Create an account</a> or <a href="login.php">log in</a>.</p>
         <!-- Success message (hidden by default) -->
         <div class="success-message" id="successMessage">
-            <h3>✅ Registration Successful!</h3>
-            <p>Welcome to the College Event Community. Check your email for verification.</p>
+            <h3>✅ Demo completed</h3>
+            <p>This UI preview is not connected to a database. No registration or email was sent. <a href="register.php">Create a real account here.</a></p>
             <button class="form-btn" style="margin-top: 1rem;"
                 onclick="document.getElementById('successMessage').classList.remove('show')">Close</button>
         </div>
@@ -563,7 +565,7 @@
                         style="visibility: hidden;">Previous</button>
                     <button class="form-btn next" id="nextBtn" onclick="nextStep()">Next</button>
                     <button class="form-btn" id="submitBtn" onclick="submitForm()" style="display: none;">Complete
-                        Registration</button>
+                        Demo</button>
                 </div>
             </div>
 
@@ -571,10 +573,10 @@
             <div class="register-sidebar">
                 <!-- Live capacity card -->
                 <div class="info-card">
-                    <h3>📊 Live Registration</h3>
+                    <h3>📊 Sample Registration Statistics</h3>
                     <div class="capacity-meter">
                         <p style="display: flex; justify-content: space-between;">
-                            <span>Today's registrations:</span>
+                            <span>Example daily registrations:</span>
                             <span id="todayCount">147/200</span>
                         </p>
                         <div class="capacity-bar">
@@ -598,7 +600,7 @@
 
                 <!-- Popular events -->
                 <div class="info-card">
-                    <h3>🔥 Trending Events</h3>
+                    <h3>🔥 Example Events</h3>
                     <div class="event-preview">
                         <div class="event-dot">1</div>
                         <div style="flex:1;">
@@ -745,7 +747,7 @@
             }
 
             if (step === 3) {
-                const eventsChecked = document.querySelectorAll('#step3 input[type="checkbox"]:checked').length;
+                const eventsChecked = document.querySelectorAll('#step3 input[type="checkbox"]:checked:not(#terms)').length;
                 const termsChecked = document.getElementById('terms').checked;
 
                 if (eventsChecked === 0) {
