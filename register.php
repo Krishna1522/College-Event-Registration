@@ -1,55 +1,63 @@
 <?php
-// register.php
-require_once 'config.php';
+declare(strict_types=1);
+
+require_once __DIR__ . '/bootstrap.php';
+require_once __DIR__ . '/config.php';
+
+if (signed_in()) {
+    redirect_to('dashboard.php');
+}
 
 $error = '';
-$success = '';
+$username = '';
+$email = '';
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $username = mysqli_real_escape_string($conn, $_POST['username']);
-    $email = mysqli_real_escape_string($conn, $_POST['email']);
-    $password = $_POST['password'];
-    $confirm_password = $_POST['confirm_password'];
-    
-    // Validation
-    if (empty($username) || empty($email) || empty($password)) {
-        $error = "All fields are required";
-    } elseif ($password !== $confirm_password) {
-        $error = "Passwords do not match";
-    } elseif (strlen($password) < 6) {
-        $error = "Password must be at least 6 characters";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $error = "Invalid email format";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim(post_string('username'));
+    $email = trim(post_string('email'));
+    $password = post_string('password');
+    $confirm = post_string('confirm_password');
+
+    if (!valid_csrf()) {
+        http_response_code(403);
+        $error = 'Your form expired. Please reload the page and try again.';
+    } elseif (!preg_match('/\A[A-Za-z0-9_.-]{3,50}\z/', $username)) {
+        $error = 'Use 3–50 letters, numbers, dots, underscores or hyphens for your username.';
+    } elseif (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = 'Please enter a valid email address.';
+    } elseif (strlen($password) < 12 || strlen($password) > 72 || str_contains($password, "\0")) {
+        $error = 'Use a password between 12 and 72 bytes (12 or more ordinary characters).';
+    } elseif ($password !== $confirm) {
+        $error = 'Passwords do not match.';
     } else {
-        // Check if user exists
-        $check_query = "SELECT id FROM users WHERE username = '$username' OR email = '$email'";
-        $check_result = mysqli_query($conn, $check_query);
-        
-        if (mysqli_num_rows($check_result) > 0) {
-            $error = "Username or email already exists";
-        } else {
-            // Hash password and insert user
-            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-            $insert_query = "INSERT INTO users (username, email, password) VALUES ('$username', '$email', '$hashed_password')";
-            
-            if (mysqli_query($conn, $insert_query)) {
-                // Redirect to login page after successful registration
-                header("Location: login.php?registered=success");
-                exit();
+        try {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = database()->prepare('INSERT INTO users (username, email, password) VALUES (?, ?, ?)');
+            $stmt->bind_param('sss', $username, $email, $hash);
+            $stmt->execute();
+            $stmt->close();
+            $_SESSION['registration_success'] = true;
+            redirect_to('login.php');
+        } catch (mysqli_sql_exception $exception) {
+            if ($exception->getCode() === 1062) {
+                $error = 'Username or email already exists.';
             } else {
-                $error = "Registration failed: " . mysqli_error($conn);
+                error_log('Registration database error code: ' . $exception->getCode());
+                $error = 'Registration is temporarily unavailable. Please try again later.';
             }
+        } catch (RuntimeException $exception) {
+            error_log('Registration configuration error');
+            $error = 'Registration is temporarily unavailable. Please try again later.';
         }
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - User System</title>
+    <title>Register | College Event Registration</title>
     <style>
         * {
             margin: 0;
@@ -117,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         .error {
             background: #fee;
-            color: #c33;
+            color: #a32323;
             padding: 12px;
             border-radius: 8px;
             margin-bottom: 20px;
@@ -144,37 +152,38 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <h2>Create Account</h2>
         
         <?php if ($error): ?>
-            <div class="error"><?php echo $error; ?></div>
+            <div class="error"><?= h($error) ?></div>
         <?php endif; ?>
         
-        <form method="POST" action="">
+        <form method="POST" action="register.php">
+            <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
             <div class="form-group">
-                <label>Username</label>
-                <input type="text" name="username" required 
-                       value="<?php echo isset($_POST['username']) ? htmlspecialchars($_POST['username']) : ''; ?>">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" minlength="3" maxlength="50" autocomplete="username" required 
+                       value="<?= h($username) ?>">
             </div>
             
             <div class="form-group">
-                <label>Email</label>
-                <input type="email" name="email" required
-                       value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email']) : ''; ?>">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" maxlength="254" autocomplete="email" required
+                       value="<?= h($email) ?>">
             </div>
             
             <div class="form-group">
-                <label>Password (min. 6 characters)</label>
-                <input type="password" name="password" required>
+                <label for="password">Password (min. 12 characters)</label>
+                <input id="password" type="password" name="password" minlength="12" maxlength="72" autocomplete="new-password" required>
             </div>
             
             <div class="form-group">
-                <label>Confirm Password</label>
-                <input type="password" name="confirm_password" required>
+                <label for="confirm_password">Confirm Password</label>
+                <input id="confirm_password" type="password" name="confirm_password" minlength="12" maxlength="72" autocomplete="new-password" required>
             </div>
             
             <button type="submit">Register</button>
         </form>
         
         <div class="login-link">
-            Already have an account? <a href="login.php">Login here</a>
+            Already have an account? <a href="login.php">Login here</a><br><a href="home.html">Back to home</a>
         </div>
     </div>
 </body>

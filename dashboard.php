@@ -1,11 +1,10 @@
 <?php
 // dashboard.php
-require_once 'config.php';
+require_once __DIR__ . '/bootstrap.php';
 
 // Check if user is logged in
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit();
+if (!signed_in()) {
+    redirect_to('login.php');
 }
 ?>
 
@@ -59,7 +58,10 @@ if (!isset($_SESSION['user_id'])) {
             font-weight: bold;
             font-size: 24px;
         }
-        .logout-btn {
+         .logout-btn {
+            border: none;
+            cursor: pointer;
+            font: inherit;
             display: inline-block;
             padding: 12px 30px;
             background: #f44336;
@@ -79,10 +81,14 @@ if (!isset($_SESSION['user_id'])) {
         <h1>Dashboard</h1>
         <div class="welcome">
             <p>Welcome,</p>
-            <div class="username"><?php echo htmlspecialchars($_SESSION['username']); ?>!</div>
+            <div class="username"><?= h((string) $_SESSION['username']) ?>!</div>
         </div>
         <p>You have successfully logged in.</p>
-        <a href="logout.php" class="logout-btn">Logout</a>
+        <form method="POST" action="logout.php">
+            <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+        <p><a href="home.html">Back to home</a></p>
     </div>
 </body>
 </html>
